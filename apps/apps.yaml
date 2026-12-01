@@ -1,0 +1,10 @@
+
+hoymiles_meter_emulator:
+  module: hoymiles_meter_emulator
+  class: HoymilesMeterEmulator
+  sdm_host: "10.19.65.31"
+  sdm_port: 502
+  sdm_device_id: 1
+  server_host: 0.0.0.0
+  server_port: 502
+  interval_seconds: 2
