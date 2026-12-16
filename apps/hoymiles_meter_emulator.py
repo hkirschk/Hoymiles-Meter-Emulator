@@ -51,9 +51,9 @@ REQUEST_TIMEOUT = 5
 REQUEST_RETRIES = 2
 
 # SINGLE_PHASE = None # emulate a 3 phase meter
-# SINGLE_PHASE = 1 # use phase A/1 aa single phase source
-# SINGLE_PHASE = 2 # use phase B/2 aa single phase source
-# SINGLE_PHASE = 3 # use phase C/3 aa single phase source
+# SINGLE_PHASE = 1 # use phase A/1 as single phase source
+# SINGLE_PHASE = 2 # use phase B/2 as single phase source
+# SINGLE_PHASE = 3 # use phase C/3 as single phase source
 SINGLE_PHASE = 1
 # SINGLE_PHASE = None
 
@@ -417,13 +417,16 @@ class HoymilesMeterEmulator(dummy.Dummy):
                     l1_power_active = values_1_float[ADDR_L1_POWER_ACTIVE]
                     l2_power_active = values_1_float[ADDR_L2_POWER_ACTIVE]
                     l3_power_active = values_1_float[ADDR_L3_POWER_ACTIVE]
+                    l123_power_active = l1_power_active + l2_power_active + l3_power_active
                     total_power_active = values_1_float[ADDR_TOTAL_POWER_ACTIVE]
                     l1_power_reactive = values_1_float[ADDR_L1_POWER_REACTIVE]
                     l2_power_reactive = values_1_float[ADDR_L2_POWER_REACTIVE]
                     l3_power_reactive = values_1_float[ADDR_L3_POWER_REACTIVE]
+                    l123_power_reactive = l1_power_reactive + l2_power_reactive + l3_power_reactive
                     l1_power_apparent = values_1_float[ADDR_L1_POWER_APPARENT]
                     l2_power_apparent = values_1_float[ADDR_L2_POWER_APPARENT]
                     l3_power_apparent = values_1_float[ADDR_L3_POWER_APPARENT]
+                    l123_power_apparent = l1_power_apparent + l2_power_apparent + l3_power_apparent
                     l1_power_factor = values_1_float[ADDR_L1_POWER_FACTOR]
                     l2_power_factor = values_1_float[ADDR_L2_POWER_FACTOR]
                     l3_power_factor = values_1_float[ADDR_L3_POWER_FACTOR]
@@ -434,47 +437,85 @@ class HoymilesMeterEmulator(dummy.Dummy):
                     total_energy_reactive = values_1_double[ADDR_TOTAL_ENERGY_REACTIVE]
                     import_energy_reactive = values_1_double[ADDR_IMPORT_ENERGY_REACTIVE]
                     export_energy_reactive = values_1_double[ADDR_EXPORT_ENERGY_REACTIVE]
+                    values_1_float[ADDR_L1_VOLTAGE] = 0.0
+                    values_1_float[ADDR_L2_VOLTAGE] = 0.0
+                    values_1_float[ADDR_L3_VOLTAGE] = 0.0
+                    values_1_float[ADDR_L1_CURRENT] = 0.0
+                    values_1_float[ADDR_L2_CURRENT] = 0.0
+                    values_1_float[ADDR_L3_CURRENT] = 0.0
+                    values_1_float[ADDR_CURRENT_LN] = 0.0
+                    values_1_float[ADDR_L1_POWER_ACTIVE] = 0.0
+                    values_1_float[ADDR_L2_POWER_ACTIVE] = 0.0
+                    values_1_float[ADDR_L3_POWER_ACTIVE] = 0.0
+                    values_1_float[ADDR_TOTAL_POWER_ACTIVE] = l123_power_active
+                    values_1_float[ADDR_L1_POWER_REACTIVE] = 0.0
+                    values_1_float[ADDR_L2_POWER_REACTIVE] = 0.0
+                    values_1_float[ADDR_L3_POWER_REACTIVE] = 0.0
+                    values_1_float[ADDR_TOTAL_POWER_REACTIVE] = l123_power_reactive
+                    values_1_float[ADDR_L1_POWER_APPARENT] = 0.0
+                    values_1_float[ADDR_L2_POWER_APPARENT] = 0.0
+                    values_1_float[ADDR_L3_POWER_APPARENT] = 0.0
+                    values_1_float[ADDR_TOTAL_POWER_APPARENT] = l123_power_apparent
+                    values_1_float[ADDR_L1_POWER_FACTOR] = 0.0
+                    values_1_float[ADDR_L2_POWER_FACTOR] = 0.0
+                    values_1_float[ADDR_L3_POWER_FACTOR] = 0.0
+                    values_1_double[ADDR_L1_ENERGY_ACTIVE] = 0.0
+                    values_1_double[ADDR_L1_IMPORT_ENERGY_ACTIVE] = 0.0
+                    values_1_double[ADDR_L1_EXPORT_ENERGY_ACTIVE] = 0.0
+                    values_1_double[ADDR_L2_IMPORT_ENERGY_ACTIVE] = 0.0
+                    values_1_double[ADDR_L2_EXPORT_ENERGY_ACTIVE] = 0.0
+                    values_1_double[ADDR_L2_ENERGY_ACTIVE] = 0.0
+                    values_1_double[ADDR_L3_IMPORT_ENERGY_ACTIVE] = 0.0
+                    values_1_double[ADDR_L3_EXPORT_ENERGY_ACTIVE] = 0.0
+                    values_1_double[ADDR_L3_ENERGY_ACTIVE] = 0.0
+                    values_1_double[ADDR_L1_ENERGY_REACTIVE] = 0.0
+                    values_1_double[ADDR_L1_IMPORT_ENERGY_REACTIVE] = 0.0
+                    values_1_double[ADDR_L1_EXPORT_ENERGY_REACTIVE] = 0.0
+                    values_1_double[ADDR_L2_IMPORT_ENERGY_REACTIVE] = 0.0
+                    values_1_double[ADDR_L2_EXPORT_ENERGY_REACTIVE] = 0.0
+                    values_1_double[ADDR_L2_ENERGY_REACTIVE] = 0.0
+                    values_1_double[ADDR_L3_IMPORT_ENERGY_REACTIVE] = 0.0
+                    values_1_double[ADDR_L3_EXPORT_ENERGY_REACTIVE] = 0.0
+                    values_1_double[ADDR_L3_ENERGY_REACTIVE] = 0.0
                     if SINGLE_PHASE == 1:
                         values_1_float[ADDR_L1_VOLTAGE] = l1_voltage
-                        values_1_float[ADDR_L2_VOLTAGE] = 0.0
-                        values_1_float[ADDR_L3_VOLTAGE] = 0.0
                         values_1_float[ADDR_L1_CURRENT] = total_power_active / l1_voltage
-                        values_1_float[ADDR_L2_CURRENT] = 0.0
-                        values_1_float[ADDR_L3_CURRENT] = 0.0
-                        values_1_float[ADDR_CURRENT_LN] = 0.0
-                        values_1_float[ADDR_L1_POWER_ACTIVE] = l1_power_active + l2_power_active + l3_power_active
-                        values_1_float[ADDR_L2_POWER_ACTIVE] = 0.0
-                        values_1_float[ADDR_L3_POWER_ACTIVE] = 0.0
-                        values_1_float[ADDR_TOTAL_POWER_ACTIVE] =l1_power_active + l2_power_active + l3_power_active
-                        values_1_float[ADDR_L1_POWER_REACTIVE] = l1_power_reactive + l2_power_reactive + l3_power_reactive
-                        values_1_float[ADDR_L2_POWER_REACTIVE] = 0.0
-                        values_1_float[ADDR_L3_POWER_REACTIVE] = 0.0
-                        values_1_float[ADDR_TOTAL_POWER_REACTIVE] = l1_power_reactive + l2_power_reactive + l3_power_reactive
-                        values_1_float[ADDR_L1_POWER_APPARENT] = l1_power_apparent + l2_power_apparent + l3_power_apparent
-                        values_1_float[ADDR_L2_POWER_APPARENT] = 0.0
-                        values_1_float[ADDR_L3_POWER_APPARENT] = 0.0
-                        values_1_float[ADDR_TOTAL_POWER_APPARENT] = l1_power_apparent + l2_power_apparent + l3_power_apparent
+                        values_1_float[ADDR_L1_POWER_ACTIVE] = l123_power_active
+                        values_1_float[ADDR_L1_POWER_REACTIVE] = l123_power_reactive
+                        values_1_float[ADDR_L1_POWER_APPARENT] = l123_power_apparent
                         values_1_float[ADDR_L1_POWER_FACTOR] = total_power_factor
-                        values_1_float[ADDR_L2_POWER_FACTOR] = 0.0
-                        values_1_float[ADDR_L3_POWER_FACTOR] = 0.0
                         values_1_double[ADDR_L1_ENERGY_ACTIVE] = total_energy_active
                         values_1_double[ADDR_L1_IMPORT_ENERGY_ACTIVE] = import_energy_active
                         values_1_double[ADDR_L1_EXPORT_ENERGY_ACTIVE] = export_energy_active
-                        values_1_double[ADDR_L2_IMPORT_ENERGY_ACTIVE] = 0.0
-                        values_1_double[ADDR_L2_EXPORT_ENERGY_ACTIVE] = 0.0
-                        values_1_double[ADDR_L2_ENERGY_ACTIVE] = 0.0
-                        values_1_double[ADDR_L3_IMPORT_ENERGY_ACTIVE] = 0.0
-                        values_1_double[ADDR_L3_EXPORT_ENERGY_ACTIVE] = 0.0
-                        values_1_double[ADDR_L3_ENERGY_ACTIVE] = 0.0
                         values_1_double[ADDR_L1_ENERGY_REACTIVE] = total_energy_reactive
                         values_1_double[ADDR_L1_IMPORT_ENERGY_REACTIVE] = import_energy_reactive
                         values_1_double[ADDR_L1_EXPORT_ENERGY_REACTIVE] = export_energy_reactive
-                        values_1_double[ADDR_L2_IMPORT_ENERGY_REACTIVE] = 0.0
-                        values_1_double[ADDR_L2_EXPORT_ENERGY_REACTIVE] = 0.0
-                        values_1_double[ADDR_L2_ENERGY_REACTIVE] = 0.0
-                        values_1_double[ADDR_L3_IMPORT_ENERGY_REACTIVE] = 0.0
-                        values_1_double[ADDR_L3_EXPORT_ENERGY_REACTIVE] = 0.0
-                        values_1_double[ADDR_L3_ENERGY_REACTIVE] = 0.0
+                    elif SINGLE_PHASE == 2:
+                        values_1_float[ADDR_L2_VOLTAGE] = l2_voltage
+                        values_1_float[ADDR_L2_CURRENT] = total_power_active / l2_voltage
+                        values_1_float[ADDR_L2_POWER_ACTIVE] = l123_power_active
+                        values_1_float[ADDR_L2_POWER_REACTIVE] = l123_power_reactive
+                        values_1_float[ADDR_L2_POWER_APPARENT] = l123_power_apparent
+                        values_1_float[ADDR_L2_POWER_FACTOR] = total_power_factor
+                        values_1_double[ADDR_L2_ENERGY_ACTIVE] = total_energy_active
+                        values_1_double[ADDR_L2_IMPORT_ENERGY_ACTIVE] = import_energy_active
+                        values_1_double[ADDR_L2_EXPORT_ENERGY_ACTIVE] = export_energy_active
+                        values_1_double[ADDR_L2_ENERGY_REACTIVE] = total_energy_reactive
+                        values_1_double[ADDR_L2_IMPORT_ENERGY_REACTIVE] = import_energy_reactive
+                        values_1_double[ADDR_L2_EXPORT_ENERGY_REACTIVE] = export_energy_reactive
+                    elif SINGLE_PHASE == 3:
+                        values_1_float[ADDR_L3_VOLTAGE] = l3_voltage
+                        values_1_float[ADDR_L3_CURRENT] = total_power_active / l3_voltage
+                        values_1_float[ADDR_L3_POWER_ACTIVE] = l123_power_active
+                        values_1_float[ADDR_L3_POWER_REACTIVE] = l123_power_reactive
+                        values_1_float[ADDR_L3_POWER_APPARENT] = l123_power_apparent
+                        values_1_float[ADDR_L3_POWER_FACTOR] = total_power_factor
+                        values_1_double[ADDR_L3_ENERGY_ACTIVE] = total_energy_active
+                        values_1_double[ADDR_L3_IMPORT_ENERGY_ACTIVE] = import_energy_active
+                        values_1_double[ADDR_L3_EXPORT_ENERGY_ACTIVE] = export_energy_active
+                        values_1_double[ADDR_L3_ENERGY_REACTIVE] = total_energy_reactive
+                        values_1_double[ADDR_L3_IMPORT_ENERGY_REACTIVE] = import_energy_reactive
+                        values_1_double[ADDR_L3_EXPORT_ENERGY_REACTIVE] = export_energy_reactive
                 # Publish measurements.
                 for address, value in values_1_float.items():
                     self.set_float32(HOYMILES_DEVICE_ID, address, value)
@@ -491,9 +532,9 @@ class HoymilesMeterEmulator(dummy.Dummy):
                     self.connection_count = 0
                     try:
                         self.client.close()
-                        wait_interval = 5
                     except Exception:
                         pass
+                    wait_interval = REQUEST_TIMEOUT
                 # self.logger.info(
                 #     "Grid power: %.1f W | L1 %.1f V, L2 %.1f V, L3 %.1f V | Import %.3f kWh, export %.3f kWh",
                 #     values_1_float[0x211A], values_1_float[0x2100], values_1_float[0x2102],
@@ -507,6 +548,7 @@ class HoymilesMeterEmulator(dummy.Dummy):
                     self.client.close()
                 except Exception:
                     pass
+                wait_interval = REQUEST_TIMEOUT
             # Wait without blocking AppDaemon.
             self.stop_event.wait(wait_interval)
         # Clean up client connection.
